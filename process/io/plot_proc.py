@@ -2753,7 +2753,7 @@ def plot_main_plasma_information(
         f"Confinement $H$ factor: {mfile_data.data['hfact'].get_scan(scan):.4f}\n"
         f"Energy confinement time from scaling: {mfile_data.data['t_energy_confinement'].get_scan(scan):.4f} s\n"
         f"Fusion double product: {mfile_data.data['ntau'].get_scan(scan):.4e} s/m³\n"
-        f"Lawson Triple product: {mfile_data.data['nttau'].get_scan(scan):.4e} keV·s/m³\n"
+        f"Lawson Triple product: {mfile_data.data['nttau'].get_scan(scan) / 1e20:.2f} 10²⁰ keV·s/m³\n"
         f"Transport loss power assumed in scaling law: {mfile_data.data['p_plasma_loss_mw'].get_scan(scan):.4f} MW\n"
         f"Plasma thermal energy (inc. $\\alpha$), $W$: {mfile_data.data['e_plasma_beta'].get_scan(scan) / 1e9:.4f} GJ\n"
         f"Alpha particle confinement time: {mfile_data.data['t_alpha_confinement'].get_scan(scan):.4f} s"
@@ -7182,7 +7182,7 @@ def plot_physics_info(axis, mfile_data, scan):
     """
     xmin = 0
     xmax = 1
-    ymin = -16
+    ymin = -18
     ymax = 1
 
     axis.text(-0.05, 1, "Physics:", ha="left", va="center")
@@ -7224,7 +7224,7 @@ def plot_physics_info(axis, mfile_data, scan):
         ("beta_norm_thermal", r"$\beta_N$, thermal", "% m T MA$^{-1}$"),
         ("beta_norm_toroidal", r"$\beta_N$, toroidal", "% m T MA$^{-1}$"),
         ("beta_thermal_poloidal_vol_avg", r"$\beta_P$, thermal", ""),
-        ("beta_poloidal", r"$\beta_P$, total", ""),
+        ("beta_poloidal_vol_avg", r"$\beta_P$, total", ""),
         ("temp_plasma_electron_vol_avg_kev", r"$\langle T_e \rangle$", "keV"),
         ("nd_plasma_electrons_vol_avg", r"$\langle n_e \rangle$", "m$^{-3}$"),
         (nong, r"$\langle n_{\mathrm{e,line}} \rangle \ / \ n_G$", ""),
@@ -7240,6 +7240,7 @@ def plot_physics_info(axis, mfile_data, scan):
         ("hfact", "H-factor", ""),
         (pthresh, "H-mode threshold", "MW"),
         ("tauelaw", "Scaling law", ""),
+        ("nttau", "fusion triple product", "keV s m$^{-3}$")
     ]
 
     plot_info(axis, data, mfile_data, scan)

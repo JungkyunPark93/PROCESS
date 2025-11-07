@@ -430,8 +430,7 @@ def constraint_equation_7():
     i_plasma_ignited: switch for ignition assumption:
     - 0 do not assume plasma ignition
     - 1 assume ignited (but include auxiliary power in costs)
-    O
-    bviously, i_plasma_ignited must be zero if current drive is required.
+    Obviously, i_plasma_ignited must be zero if current drive is required.
     If i_plasma_ignited=1, any auxiliary power is assumed to be used only
     during plasma start-up, and is excluded from all steady-state
     power balance calculations.

@@ -2101,8 +2101,8 @@ class Build:
         if build_variables.a_fw_outboard <= 0.0e0:
             raise ProcessValueError(
                 "fhole+f_ster_div_single+f_a_fw_outboard_hcd is too high for a credible outboard wall area",
-                f_ster_div_single=fwbs_variables.f_ster_div_single,
-                f_a_fw_outboard_hcd=fwbs_variables.f_a_fw_outboard_hcd,
+                f_ster_div_single = fwbs_variables.f_ster_div_single,
+                f_a_fw_outboard_hcd = fwbs_variables.f_a_fw_outboard_hcd,
             )
 
         #

@@ -88,7 +88,7 @@ class InputVariable:
                 "Not setting variable or performing an additional action. Why are you parsing this variable?",
                 stacklevel=2,
             )
-
+ 
 
 INPUT_VARIABLES = {
     "runtitle": InputVariable(data_structure.global_variables, str),
@@ -531,6 +531,12 @@ INPUT_VARIABLES = {
     "dr_cs_tf_gap": InputVariable(
         data_structure.build_variables, float, range=(0.0, 10.0)
     ),
+    "dr_fw_inboard": InputVariable(
+        data_structure.build_variables, float, range=(0.0, 10.0)
+        ),
+    "dr_fw_outboard": InputVariable(
+        data_structure.build_variables, float, range=(0.0, 10.0)
+        ),
     "dr_fw_plasma_gap_inboard": InputVariable(
         data_structure.build_variables, float, range=(0.0, 10.0)
     ),
@@ -944,6 +950,9 @@ INPUT_VARIABLES = {
     ),
     "f_radius_beam_tangency_rmajor": InputVariable(
         data_structure.current_drive_variables, float, range=(0.5, 2.0)
+    ),
+    "fc_tf_turn_max": InputVariable(
+        data_structure.constraint_variables, float, range=(0.001, 1.0)
     ),
     "freinke": InputVariable(
         data_structure.constraint_variables, float, range=(0.001, 1.0)
@@ -1493,6 +1502,7 @@ INPUT_VARIABLES = {
         data_structure.tfcoil_variables, float, range=(0.1, 100.0)
     ),
     "rmajor": InputVariable(data_structure.physics_variables, float, range=(0.1, 50.0)),
+    "rminor": InputVariable(data_structure.physics_variables, float, range=(0.1, 10.0)),
     "robotics_h": InputVariable(
         data_structure.buildings_variables, float, range=(1.0, 100.0)
     ),

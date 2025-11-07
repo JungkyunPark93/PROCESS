@@ -381,7 +381,6 @@ i_density_limit = 7
 * Switch for fast alpha pressure calculation
 i_beta_fast_alpha = 1
 
-
 * Switch for pedestal profiles
 i_plasma_pedestal = 1
 
