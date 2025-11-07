@@ -16,6 +16,7 @@ Revised by Michael Kovari, 7/1/2016
 import argparse
 import json
 import os
+import textwrap
 from argparse import RawTextHelpFormatter
 from importlib import resources
 
@@ -34,6 +35,7 @@ import process.constants as constants
 import process.data_structure.pfcoil_variables as pfcoil_variables
 import process.io.mfile as mf
 import process.superconducting_tf_coil as sctf
+from process.build import Build
 from process.data_structure import physics_variables
 from process.geometry.blanket_geometry import (
     blanket_geometry_double_null,
@@ -59,6 +61,7 @@ from process.geometry.vacuum_vessel_geometry import (
     vacuum_vessel_geometry_single_null,
 )
 from process.impurity_radiation import read_impurity_file
+from process.io.mfile import MFileErrorClass
 from process.objectives import OBJECTIVE_NAMES
 from process.superconducting_tf_coil import SUPERCONDUCTING_TF_TYPES
 
@@ -396,9 +399,8 @@ def plot_main_power_flow(
     # ===========================================
 
     # Load the plasma image
-    plasma = mpimg.imread(
-        resources.path("process.io", "plasma.png")
-    )  # Use importlib.resources to locate the image
+    with resources.path("process.io", "plasma.png") as img_path:
+        plasma = mpimg.imread(img_path.open("rb"))
 
     # Display the plasma image over the figure, not the axes
     new_ax = axis.inset_axes(
@@ -420,7 +422,8 @@ def plot_main_power_flow(
         fontsize=11,
     )
     # Load the neutron image
-    neutron = mpimg.imread(resources.path("process.io", "neutron.png"))
+    with resources.path("process.io", "neutron.png") as img_path:
+        neutron = mpimg.imread(img_path.open("rb"))
 
     new_ax = axis.inset_axes(
         [0.2, 0.85, 0.03, 0.03], transform=axis.transAxes, zorder=10
@@ -566,9 +569,8 @@ def plot_main_power_flow(
     )
 
     # Load the alpha particle image
-    alpha = mpimg.imread(
-        resources.path("process.io", "alpha_particle.png")
-    )  # Use importlib.resources to locate the image
+    with resources.path("process.io", "alpha_particle.png") as img_path:
+        alpha = mpimg.imread(img_path.open("rb"))
 
     # Display the alpha particle image over the figure, not the axes
     new_ax = axis.inset_axes(
@@ -653,9 +655,8 @@ def plot_main_power_flow(
     )
 
     # Load the HCD injector image
-    hcd_injector_1 = hcd_injector_2 = mpimg.imread(
-        resources.path("process.io", "hcd_injector.png")
-    )  # Use importlib.resources to locate the image
+    with resources.path("process.io", "hcd_injector.png") as img_path:
+        hcd_injector_1 = hcd_injector_2 = mpimg.imread(img_path.open("rb"))
 
     # Display the injector image over the figure, not the axes
     new_ax = axis.inset_axes(
@@ -924,9 +925,8 @@ def plot_main_power_flow(
     # ===========================================
 
     # Load the turbine image
-    turbine = mpimg.imread(
-        resources.path("process.io", "turbine.png")
-    )  # Use importlib.resources to locate the image
+    with resources.path("process.io", "turbine.png") as img_path:
+        turbine = mpimg.imread(img_path.open("rb"))
 
     # Display the turbine image over the figure, not the axes
     new_ax = axis.inset_axes(
@@ -983,9 +983,8 @@ def plot_main_power_flow(
     )
 
     # Load the generator image
-    generator = mpimg.imread(
-        resources.path("process.io", "generator.png")
-    )  # Use importlib.resources to locate the image
+    with resources.path("process.io", "generator.png") as img_path:
+        generator = mpimg.imread(img_path.open("rb"))
 
     # Display the generator image over the figure, not the axes
     new_ax = axis.inset_axes(
@@ -1053,9 +1052,8 @@ def plot_main_power_flow(
     )
 
     # Load the pylon image
-    pylon = mpimg.imread(
-        resources.path("process.io", "pylon.png")
-    )  # Use importlib.resources to locate the image
+    with resources.path("process.io", "pylon.png") as img_path:
+        pylon = mpimg.imread(img_path.open("rb"))
 
     # Display the pylon image over the figure, not the axes
     new_ax = axis.inset_axes(
@@ -1263,9 +1261,8 @@ def plot_main_power_flow(
     # ================================
 
     # Load the first wall image
-    fw = mpimg.imread(
-        resources.path("process.io", "fw.png")
-    )  # Use importlib.resources to locate the image
+    with resources.path("process.io", "fw.png") as img_path:
+        fw = mpimg.imread(img_path.open("rb"))
 
     # Display the first wall image over the figure, not the axes
     new_ax = axis.inset_axes(
@@ -1522,9 +1519,8 @@ def plot_main_power_flow(
     )
 
     # Load the blanket image
-    blanket = mpimg.imread(
-        resources.path("process.io", "blanket_with_coolant.png")
-    )  # Use importlib.resources to locate the image
+    with resources.path("process.io", "blanket_with_coolant.png") as img_path:
+        blanket = mpimg.imread(img_path.open("rb"))
 
     # Display the blanket image over the figure, not the axes
     new_ax = axis.inset_axes(
@@ -1566,9 +1562,8 @@ def plot_main_power_flow(
     )
 
     # Load the vacuum vessel image
-    vv = mpimg.imread(
-        resources.path("process.io", "vv.png")
-    )  # Use importlib.resources to locate the image
+    with resources.path("process.io", "vv.png") as img_path:
+        vv = mpimg.imread(img_path.open("rb"))
 
     # Display the vacuum vessel image over the figure, not the axes
     new_ax = axis.inset_axes(
@@ -1671,9 +1666,8 @@ def plot_main_power_flow(
     )
 
     # Load the divertor image
-    divertor = mpimg.imread(
-        resources.path("process.io", "divertor.png")
-    )  # Use importlib.resources to locate the image
+    with resources.path("process.io", "divertor.png") as img_path:
+        divertor = mpimg.imread(img_path.open("rb"))
 
     # Display the divertor image over the figure, not the axes
     new_ax = axis.inset_axes([0.1, 0.4, 0.3, 0.25], transform=axis.transAxes, zorder=10)
@@ -2158,7 +2152,7 @@ def plot_main_power_flow(
         (
             f"Plant base load:\n{mfile_data.data['p_plant_electric_base_total_mw'].get_scan(scan):.3f} MWe\n"
             f"Minimum base load:\n{mfile_data.data['p_plant_electric_base'].get_scan(scan) * 1.0e-6:.3f} MWe\n"
-            f"Plant floor power density:\n{mfile_data.data['pflux_plant_floor_electric'].get_scan(scan) * 1.0e-3:.3f} kW/m^2"
+            f"Plant floor power density:\n{mfile_data.data['pflux_plant_floor_electric'].get_scan(scan) * 1.0e-3:.3f} kW$\\text{{m}}^{{-2}}$"
         ),
         fontsize=9,
         verticalalignment="bottom",
@@ -2509,7 +2503,7 @@ def plot_main_plasma_information(
         f"$\\mathbf{{Shaping:}}$\n \n"
         f"$\\kappa_{{95}}$: {mfile_data.data['kappa95'].get_scan(scan):.2f} | $\\delta_{{95}}$: {mfile_data.data['triang95'].get_scan(scan):.2f} | $\\zeta$: {mfile_data.data['plasma_square'].get_scan(scan):.2f}\n"
         f"A: {mfile_data.data['aspect'].get_scan(scan):.2f}\n"
-        f"$ V_{{\\text{{p}}}}:$ {mfile_data.data['vol_plasma'].get_scan(scan):.2f}$ \\ \\text{{m}}^3$\n"
+        f"$ V_{{\\text{{p}}}}:$ {mfile_data.data['vol_plasma'].get_scan(scan):,.2f}$ \\ \\text{{m}}^3$\n"
         f"$ A_{{\\text{{p,surface}}}}:$ {mfile_data.data['a_plasma_surface'].get_scan(scan):,.2f}$ \\ \\text{{m}}^2$\n"
         f"$ A_{{\\text{{p_poloidal}}}}:$ {mfile_data.data['a_plasma_poloidal'].get_scan(scan):,.2f}$ \\ \\text{{m}}^2$\n"
         f"$ L_{{\\text{{p_poloidal}}}}:$ {mfile_data.data['len_plasma_poloidal'].get_scan(scan):,.2f}$ \\ \\text{{m}}$"
@@ -2594,13 +2588,13 @@ def plot_main_plasma_information(
         f"Current driving power {mfile_data.data['p_hcd_primary_injected_mw'].get_scan(scan):.4f} MW\n"
         f"Extra heat power: {mfile_data.data['p_hcd_primary_extra_heat_mw'].get_scan(scan):.4f} MW\n"
         f"$\\gamma_{{\\text{{CD,prim}}}}$: {mfile_data.data['eta_cd_hcd_primary'].get_scan(scan):.4f} A/W\n"
-        f"$\\eta_{{\\text{{CD,prim}}}}$: {mfile_data.data['eta_cd_norm_hcd_primary'].get_scan(scan):.2f} $\\times 10^{{20}}  \\mathrm{{A}} / \\mathrm{{Wm}}^2$\n"
+        f"$\\eta_{{\\text{{CD,prim}}}}$: {mfile_data.data['eta_cd_norm_hcd_primary'].get_scan(scan):.4f} $\\times 10^{{20}}  \\mathrm{{A}} / \\mathrm{{Wm}}^2$\n"
         f"Current driven by primary: {mfile_data.data['c_hcd_primary_driven'].get_scan(scan) / 1e6:.3f} MA\n\n"
         f"$\\mathbf{{Secondary \\ system: {secondary_heating}}}$ \n"
         f"Current driving power {mfile_data.data['p_hcd_secondary_injected_mw'].get_scan(scan):.4f} MW\n"
         f"Extra heat power: {mfile_data.data['p_hcd_secondary_extra_heat_mw'].get_scan(scan):.4f} MW\n"
         f"$\\gamma_{{\\text{{CD,sec}}}}$: {mfile_data.data['eta_cd_hcd_secondary'].get_scan(scan):.4f} A/W\n"
-        f"$\\eta_{{\\text{{CD,sec}}}}$: {mfile_data.data['eta_cd_norm_hcd_secondary'].get_scan(scan):.2f} $\\times 10^{{20}}  \\mathrm{{A}} / \\mathrm{{Wm}}^2$\n"
+        f"$\\eta_{{\\text{{CD,sec}}}}$: {mfile_data.data['eta_cd_norm_hcd_secondary'].get_scan(scan):.4f} $\\times 10^{{20}}  \\mathrm{{A}} / \\mathrm{{Wm}}^2$\n"
         f"Current driven by secondary: {mfile_data.data['c_hcd_secondary_driven'].get_scan(scan) / 1e6:.3f} MA\n"
     )
 
@@ -2680,7 +2674,7 @@ def plot_main_plasma_information(
         f"$V_{{\\text{{loop}}}}$: {mfile_data.data['v_plasma_loop_burn'].get_scan(scan):.4f} V\n"
         f"$\\Omega_{{\\text{{p}}}}$: {mfile_data.data['res_plasma'].get_scan(scan):.4e} $\\Omega$\n"
         f"Plasma resistive diffusion time: {mfile_data.data['t_plasma_res_diffusion'].get_scan(scan):,.4f} s\n"
-        f"Plasma inductance: {mfile_data.data['ind_plasma'].get_scan(scan):.4e} H\n"
+        f"Plasma inductance: {mfile_data.data['ind_plasma'].get_scan(scan):.4e} H | ITER $l_i(3)$: {mfile_data.data['ind_plasma_internal_norm_iter_3'].get_scan(scan):.4f}\n"
         f"Plasma stored magnetic energy: {mfile_data.data['e_plasma_magnetic_stored'].get_scan(scan) / 1e9:.4f} GJ\n"
         f"Plasma normalised internal inductance: {mfile_data.data['ind_plasma_internal_norm'].get_scan(scan):.4f}"
     )
@@ -3020,6 +3014,7 @@ def plot_main_plasma_information(
     textstr_fields = (
         f"$\\mathbf{{Magnetic\\ fields:}}$\n\n"
         f"Toroidal field at $R_0$, $B_{{T}}$: {mfile_data.data['b_plasma_toroidal_on_axis'].get_scan(scan):.4f} T                  \n"
+        f"  Ripple at outboard , $\\delta$: {mfile_data.data['ripple_b_tf_plasma_edge'].get_scan(scan):.2f}%                  \n"
         f"Average poloidal field, $B_{{p}}$: {mfile_data.data['b_plasma_poloidal_average'].get_scan(scan):.4f} T              \n"
         f"Total field, $B_{{tot}}$: {mfile_data.data['b_plasma_total'].get_scan(scan):.4f} T                \n"
         f"Vertical field, $B_{{vert}}$: {mfile_data.data['b_plasma_vertical_required'].get_scan(scan):.4f} T"
@@ -3249,6 +3244,187 @@ def plot_current_profiles_over_time(
     axis.grid(True, linestyle="--", alpha=0.6)
 
 
+def plot_system_power_profiles_over_time(
+    axis: plt.Axes,
+    mfile_data: mf.MFile,
+    scan: int,
+    fig,
+) -> None:
+    """
+    Plots the power profiles over time for various systems.
+
+    Arguments:
+        axis (plt.Axes): Axis object to plot to.
+        mfile_data (mf.MFile): MFILE data object.
+        scan (int): Scan number to use.
+    """
+
+    t_precharge = mfile_data.data["t_plant_pulse_coil_precharge"].get_scan(scan)
+    t_current_ramp_up = mfile_data.data[
+        "t_plant_pulse_plasma_current_ramp_up"
+    ].get_scan(scan)
+    t_fusion_ramp = mfile_data.data["t_plant_pulse_fusion_ramp"].get_scan(scan)
+    t_burn = mfile_data.data["t_plant_pulse_burn"].get_scan(scan)
+    t_ramp_down = mfile_data.data["t_plant_pulse_plasma_current_ramp_down"].get_scan(
+        scan
+    )
+    t_between_pulse = mfile_data.data["t_plant_pulse_dwell"].get_scan(scan)
+
+    # Define a cumulative sum list for each point in the pulse
+    t_steps = np.cumsum([
+        0,
+        t_precharge,
+        t_current_ramp_up,
+        t_fusion_ramp,
+        t_burn,
+        t_ramp_down,
+        t_between_pulse,
+    ])
+
+    # Create empty arrays for the power at each time step for each system
+    power_profiles = {
+        "Fusion Power": np.zeros(len(t_steps)),
+        "Plant Base Load": np.zeros(len(t_steps)),
+        "Cryo Plant": np.zeros(len(t_steps)),
+        "Tritium Plant": np.zeros(len(t_steps)),
+        "Vacuum Pumps": np.zeros(len(t_steps)),
+        "TF Coil Supplies": np.zeros(len(t_steps)),
+        "PF Coil Supplies": np.zeros(len(t_steps)),
+        "Coolant Pump Elec Total": np.zeros(len(t_steps)),
+        "HCD Electric Total": np.zeros(len(t_steps)),
+        "Gross Electric Power": np.zeros(len(t_steps)),
+        "Net Electric Power": np.zeros(len(t_steps)),
+    }
+
+    # Fill power_profiles arrays using vectorized assignment
+    for label, key in [
+        ("Fusion Power", "p_fusion_total_profile_mw"),
+        ("Gross Electric Power", "p_plant_electric_gross_profile_mw"),
+        ("Net Electric Power", "p_plant_electric_net_profile_mw"),
+        ("Plant Base Load", "p_plant_electric_base_total_profile_mw"),
+        ("Cryo Plant", "p_cryo_plant_electric_profile_mw"),
+        ("Tritium Plant", "p_tritium_plant_electric_profile_mw"),
+        ("Vacuum Pumps", "vachtmw_profile_mw"),
+        ("TF Coil Supplies", "p_tf_electric_supplies_profile_mw"),
+        ("PF Coil Supplies", "p_pf_electric_supplies_profile_mw"),
+        ("Coolant Pump Elec Total", "p_coolant_pump_elec_total_profile_mw"),
+        ("HCD Electric Total", "p_hcd_electric_total_profile_mw"),
+    ]:
+        for time in range(len(t_steps)):
+            power_profiles[label][time] = mfile_data.data[f"{key}{time}"].get_scan(scan)
+
+    # Define line styles for each system
+    # All net drains (negative power flows) use the same line style: dashed
+    line_styles = {
+        "Fusion Power": ":",
+        "Plant Base Load": "--",
+        "Cryo Plant": "--",
+        "Tritium Plant": "--",
+        "Vacuum Pumps": "--",
+        "TF Coil Supplies": "--",
+        "PF Coil Supplies": "--",
+        "Coolant Pump Elec Total": "--",
+        "HCD Electric Total": "--",
+        "Gross Electric Power": "-",
+        "Net Electric Power": "-",
+    }
+
+    # Plot each system's power profile over time with different line styles
+    for label, powers in power_profiles.items():
+        style = line_styles.get(label, "-")
+        axis.plot(t_steps, powers, label=label, linestyle=style)
+
+    # Move the x-axis to 0 on the y-axis
+    axis.spines["bottom"].set_position("zero")
+
+    # Annotate key points
+    # Create a secondary x-axis for annotations
+    secax = axis.secondary_xaxis("bottom")
+    secax.set_xticks(t_steps)
+    secax.set_xticklabels(
+        [
+            "Precharge",
+            r"$I_{\text{P}}$ Ramp-Up",
+            "Fusion Ramp",
+            "Burn",
+            "Ramp Down",
+            "Between Pulse",
+            "Restart Pulse",
+        ],
+        rotation=60,
+    )
+    secax.tick_params(axis="x", which="major")
+
+    # Add axis labels
+    axis.set_xlabel("Time [s]", fontsize=12)
+    axis.xaxis.set_label_coords(1.05, 0.5)
+    axis.set_ylabel("Power [MW]", fontsize=12)
+
+    # Add a title
+    axis.set_title("System Power Over Time", fontsize=14)
+
+    # Add a legend
+    axis.legend()
+
+    axis.set_yscale("symlog")
+    # axis.set_xscale()
+    axis.minorticks_on()
+    axis.grid(True, which="both", linestyle="--", linewidth=0.5, alpha=0.2)
+
+    # Add a grid for better readability
+    axis.grid(True, linestyle="--", alpha=0.6)
+
+    # Add energy produced info
+    textstr_energy = (
+        f"$\\mathbf{{Energy \\ Production:}}$\n\n"
+        f"Energy produced over whole pulse: {mfile_data.data['e_plant_net_electric_pulse_mj'].get_scan(scan):,.4f} MJ \n"
+        f"Energy produced over whole pulse: {mfile_data.data['e_plant_net_electric_pulse_kwh'].get_scan(scan):,.4f} kWh \n"
+    )
+
+    axis.text(
+        0.075,
+        0.2,
+        textstr_energy,
+        fontsize=9,
+        verticalalignment="top",
+        transform=fig.transFigure,
+        bbox={
+            "boxstyle": "round",
+            "facecolor": "grey",
+            "alpha": 1.0,
+            "linewidth": 2,
+        },
+    )
+
+    # Add energy produced info
+
+    textstr_times = (
+        f"$\\mathbf{{Pulse \\ Timings:}}$\n\n"
+        f"Coil precharge, $t_{{\\text{{precharge}}}}$:        {mfile_data.data['t_plant_pulse_coil_precharge'].get_scan(scan):,.1f} s  ({secs_to_hms(mfile_data.data['t_plant_pulse_coil_precharge'].get_scan(scan))})\n"
+        f"Current ramp up, $t_{{\\text{{current ramp}}}}$:  {mfile_data.data['t_plant_pulse_plasma_current_ramp_up'].get_scan(scan):,.1f} s  ({secs_to_hms(mfile_data.data['t_plant_pulse_plasma_current_ramp_up'].get_scan(scan))})\n"
+        f"Fusion ramp, $t_{{\\text{{fusion ramp}}}}$:          {mfile_data.data['t_plant_pulse_fusion_ramp'].get_scan(scan):,.1f} s  ({secs_to_hms(mfile_data.data['t_plant_pulse_fusion_ramp'].get_scan(scan))})\n"
+        f"Burn, $t_{{\\text{{burn}}}}$:                              {mfile_data.data['t_plant_pulse_burn'].get_scan(scan):,.1f} s  ({secs_to_hms(mfile_data.data['t_plant_pulse_burn'].get_scan(scan))})\n"
+        f"Ramp down, $t_{{\\text{{ramp down}}}}$:           {mfile_data.data['t_plant_pulse_plasma_current_ramp_down'].get_scan(scan):,.1f} s  ({secs_to_hms(mfile_data.data['t_plant_pulse_plasma_current_ramp_down'].get_scan(scan))})\n"
+        f"Between pulse, $t_{{\\text{{between pulse}}}}$:   {mfile_data.data['t_plant_pulse_dwell'].get_scan(scan):,.1f} s  ({secs_to_hms(mfile_data.data['t_plant_pulse_dwell'].get_scan(scan))})\n\n"
+        f"Total pulse length, $t_{{\\text{{cycle}}}}$:        {mfile_data.data['t_plant_pulse_total'].get_scan(scan):,.1f} s  ({secs_to_hms(mfile_data.data['t_plant_pulse_total'].get_scan(scan))})\n"
+    )
+
+    axis.text(
+        0.6,
+        0.225,
+        textstr_times,
+        fontsize=9,
+        verticalalignment="top",
+        transform=fig.transFigure,
+        bbox={
+            "boxstyle": "round",
+            "facecolor": "grey",
+            "alpha": 1.0,
+            "linewidth": 2,
+        },
+    )
+
+
 def plot_cryostat(axis, _mfile_data, _scan, colour_scheme):
     """Function to plot cryostat in poloidal cross-section"""
 
@@ -3320,6 +3496,13 @@ def color_key(axis, mfile_data, scan, colour_scheme):
                 edgecolor="black" if color == "none" else "none",
             )
         )
+
+
+# helper to convert seconds to "Hh Mm Ss"
+def secs_to_hms(s):
+    """Convert seconds to 'Hh Mm Ss' string."""
+    s = float(s)
+    return f"{int(s // 3600)}h {int((s % 3600) // 60)}m {int(s % 60)}s"
 
 
 def toroidal_cross_section(axis, mfile_data, scan, demo_ranges, colour_scheme):
@@ -3584,11 +3767,17 @@ def plot_n_profiles(prof, demo_ranges, mfile_data, scan):
     Arguments:
       prof --> axis object to add plot to
     """
+    nd_alphas = mfile_data.data["nd_plasma_alphas_vol_avg"].get_scan(scan)
+    nd_protons = mfile_data.data["nd_plasma_protons_vol_avg"].get_scan(scan)
+    nd_impurities = mfile_data.data["nd_plasma_impurities_vol_avg"].get_scan(scan)
+    nd_ions_total = mfile_data.data["nd_plasma_ions_total_vol_avg"].get_scan(scan)
+    nd_fuel_ions = mfile_data.data["nd_plasma_fuel_ions_vol_avg"].get_scan(scan)
 
     prof.set_xlabel(r"$\rho \quad [r/a]$")
-    prof.set_ylabel(r"$n $ $[10^{19} \mathrm{m}^{-3}]$")
+    prof.set_ylabel(r"$n \ [10^{19}\ \mathrm{m}^{-3}]$")
     prof.set_title("Density profile")
 
+    # build electron profile and species profiles (scale with electron profile shape)
     if i_plasma_pedestal == 1:
         rhocore = np.linspace(0, radius_plasma_pedestal_density_norm)
         necore = (
@@ -3596,30 +3785,89 @@ def plot_n_profiles(prof, demo_ranges, mfile_data, scan):
             + (ne0 - nd_plasma_pedestal_electron)
             * (1 - rhocore**2 / radius_plasma_pedestal_density_norm**2) ** alphan
         )
-        nicore = necore * (nd_plasma_fuel_ions_vol_avg / nd_plasma_electrons_vol_avg)
 
         rhosep = np.linspace(radius_plasma_pedestal_density_norm, 1)
         neesep = nd_plasma_separatrix_electron + (
             nd_plasma_pedestal_electron - nd_plasma_separatrix_electron
         ) * (1 - rhosep) / (1 - min(0.9999, radius_plasma_pedestal_density_norm))
-        nisep = neesep * (nd_plasma_fuel_ions_vol_avg / nd_plasma_electrons_vol_avg)
 
         rho = np.append(rhocore, rhosep)
         ne = np.append(necore, neesep)
-        ni = np.append(nicore, nisep)
+
     else:
         rho1 = np.linspace(0, 0.95)
         rho2 = np.linspace(0.95, 1)
         rho = np.append(rho1, rho2)
         ne = ne0 * (1 - rho**2) ** alphan
-        ni = (ne0 * (nd_plasma_fuel_ions_vol_avg / nd_plasma_electrons_vol_avg)) * (
-            1 - rho**2
-        ) ** alphan
-    ne = ne / 1e19
-    ni = ni / 1e19
-    prof.plot(rho, ni, label=r"$n_{\text{i,fuel}}$", color="red")
-    prof.plot(rho, ne, label="$n_{e}$", color="blue")
-    prof.legend()
+
+    # species profiles scaled by their average fraction relative to electrons
+
+    if nd_plasma_electrons_vol_avg != 0:
+        fracs = (
+            np.array([
+                nd_fuel_ions,
+                nd_alphas,
+                nd_protons,
+                nd_impurities,
+                nd_ions_total,
+                nd_plasma_electrons_vol_avg,
+            ])
+            / nd_plasma_electrons_vol_avg
+        )
+    else:
+        fracs = np.zeros(5)
+
+    # build species density profiles from electron profile and fractions
+    # fracs = [fuel, alpha, protons, impurities, ions_total]
+    # Create a density profile for each species by multiplying ne by each fraction in fracs
+    density_profiles = np.array([ne * frac for frac in fracs])
+
+    # convert to 1e19 m^-3 units for plotting (vectorised)
+    density_profiles_plotting = density_profiles / 1e19
+
+    prof.plot(
+        rho,
+        density_profiles_plotting[0],
+        label=r"$n_{\text{fuel}}$",
+        color="#2ca02c",
+        linewidth=1.5,
+    )
+    prof.plot(
+        rho,
+        density_profiles_plotting[1],
+        label=r"$n_{\alpha}$",
+        color="#d62728",
+        linewidth=1.5,
+    )
+    prof.plot(
+        rho,
+        density_profiles_plotting[2],
+        label=r"$n_{p}$",
+        color="#17becf",
+        linewidth=1.5,
+    )
+    prof.plot(
+        rho,
+        density_profiles_plotting[3],
+        label=r"$n_{Z}$",
+        color="#9467bd",
+        linewidth=1.5,
+    )
+    prof.plot(
+        rho,
+        density_profiles_plotting[4],
+        label=r"$n_{i,total}$",
+        color="#ff7f0e",
+        linewidth=1.5,
+    )
+    prof.plot(
+        rho, density_profiles_plotting[5], label=r"$n_{e}$", color="blue", linewidth=1.5
+    )
+
+    # make legend use multiple columns (up to 4) and place it to the right to avoid overlapping the plots
+    handles, labels = prof.get_legend_handles_labels()
+    ncol = min(4, max(1, len(labels)))
+    prof.legend(loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=ncol)
 
     # Ranges
     # ---
@@ -3651,7 +3899,7 @@ def plot_n_profiles(prof, demo_ranges, mfile_data, scan):
             linewidth=0.4,
             alpha=0.4,
         )
-        prof.minorticks_on()
+    prof.minorticks_on()
 
     # Add text box with density profile parameters
     textstr_density = "\n".join((
@@ -3674,7 +3922,7 @@ def plot_n_profiles(prof, demo_ranges, mfile_data, scan):
     props_density = {"boxstyle": "round", "facecolor": "wheat", "alpha": 0.5}
     prof.text(
         0.0,
-        -0.16,
+        -0.25,
         textstr_density,
         transform=prof.transAxes,
         fontsize=9,
@@ -4954,6 +5202,7 @@ def plot_superconducting_tf_wp(axis, mfile_data, scan: int, fig) -> None:
     dx_tf_wp_primary_toroidal = mfile_data.data["dx_tf_wp_primary_toroidal"].get_scan(
         scan
     )
+    dx_tf_side_case_peak = mfile_data.data["dx_tf_side_case_peak"].get_scan(scan)
     dx_tf_wp_secondary_toroidal = mfile_data.data[
         "dx_tf_wp_secondary_toroidal"
     ].get_scan(scan)
@@ -5453,6 +5702,22 @@ def plot_superconducting_tf_wp(axis, mfile_data, scan: int, fig) -> None:
             linewidth=0.6,
             alpha=0.5,
         )
+        # Max toroidal width including side case
+        axis.axhline(
+            y=(dx_tf_wp_primary_toroidal / 2) + dx_tf_side_case_peak,
+            color="black",
+            linestyle="--",
+            linewidth=0.6,
+            alpha=0.5,
+        )
+
+        axis.axhline(
+            y=-(dx_tf_wp_primary_toroidal / 2) - dx_tf_side_case_peak,
+            color="black",
+            linestyle="--",
+            linewidth=0.6,
+            alpha=0.5,
+        )
 
         axis.axvline(
             x=r_tf_inboard_in,
@@ -5508,11 +5773,12 @@ def plot_superconducting_tf_wp(axis, mfile_data, scan: int, fig) -> None:
             f"$A$: {mfile_data.data['a_tf_plasma_case'].get_scan(scan):.3f} $\\mathrm{{m}}^2$\n\n"
             f"$\\text{{Side Case:}}$\n"
             f"Minimum $\\Delta r$: {mfile_data.data['dx_tf_side_case_min'].get_scan(scan):.3f} m\n"
-            f"Average $\\Delta r$: {mfile_data.data['dx_tf_side_case_average'].get_scan(scan):.3f} m"
+            f"Average $\\Delta r$: {mfile_data.data['dx_tf_side_case_average'].get_scan(scan):.3f} m\n"
+            f"Max $\\Delta r$: {mfile_data.data['dx_tf_side_case_peak'].get_scan(scan):.3f} m"
         )
         axis.text(
             0.55,
-            0.95,
+            0.975,
             textstr_casing,
             fontsize=9,
             verticalalignment="top",
@@ -7036,7 +7302,9 @@ def plot_header(axis, mfile_data, scan):
         (f"!{mfile_data.data['date'].get_scan(-1)}", "Date:", ""),
         (f"!{mfile_data.data['time'].get_scan(-1)}", "Time:", ""),
         (f"!{mfile_data.data['username'].get_scan(-1)}", "User:", ""),
-        (
+        ("!Evaluation", "Run type", "")
+        if isinstance(mfile_data.data["minmax"], MFileErrorClass)
+        else (
             f"!{OBJECTIVE_NAMES[abs(int(mfile_data.data['minmax'].get_scan(-1)))]}",
             "Optimising:",
             "",
@@ -9052,7 +9320,9 @@ def plot_cs_coil_structure(axis, fig, mfile_data, scan, colour_scheme=1):
         f"CS poloidal area: {mfile_data.data['a_cs_poloidal'].get_scan(scan):.4f} m$^2$\n"
         f"$N_{{\\text{{turns}}}}:$ {mfile_data.data['n_pf_coil_turns[n_cs_pf_coils-1]'].get_scan(scan):,.2f}\n"
         f"$I_{{\\text{{peak}}}}:$ {mfile_data.data['c_pf_cs_coils_peak_ma[n_cs_pf_coils-1]'].get_scan(scan):.3f}$ \\ MA$\n"
-        f"$B_{{\\text{{peak}}}}:$ {mfile_data.data['b_pf_coil_peak[n_cs_pf_coils-1]'].get_scan(scan):.3f}$ \\ T$\n\n"
+        f"$B_{{\\text{{peak}}}}:$ {mfile_data.data['b_pf_coil_peak[n_cs_pf_coils-1]'].get_scan(scan):.3f}$ \\ T$\n"
+        f"$F_{{\\text{{z,self,peak}}}}:$ {mfile_data.data['forc_z_cs_self_peak_midplane'].get_scan(scan) / 1e6:.3f}$ \\ MN$\n"
+        f"$\\sigma_{{\\text{{z,self,peak}}}}:$ {mfile_data.data['stress_z_cs_self_peak_midplane'].get_scan(scan) / 1e6:.3f}$ \\ MPa$ "
     )
 
     axis.text(
@@ -10763,7 +11033,7 @@ def plot_cover_page(axis, mfile_data, scan, fig, colour_scheme):
     branch_name = mfile_data.data["branch_name"].get_scan(-1)
     fileprefix = mfile_data.data["fileprefix"].get_scan(-1)
     optmisation_switch = mfile_data.data["ioptimz"].get_scan(-1)
-    minmax_switch = mfile_data.data["minmax"].get_scan(-1)
+    minmax_switch = mfile_data.data["minmax"].get_scan(-1) or "N/A"
     ifail = mfile_data.data["ifail"].get_scan(-1)
     nvars = mfile_data.data["nvar"].get_scan(-1)
     # Objective_function_name
@@ -10771,14 +11041,20 @@ def plot_cover_page(axis, mfile_data, scan, fig, colour_scheme):
     # Square_root_of_the_sum_of_squares_of_the_constraint_residuals
     sqsumsq = mfile_data.data["sqsumsq"].get_scan(-1)
     # VMCON_convergence_parameter
-    convergence_parameter = mfile_data.data["convergence_parameter"].get_scan(-1)
+    convergence_parameter = (
+        mfile_data.data["convergence_parameter"].get_scan(-1) or "N/A"
+    )
     # Number_of_optimising_solver_iterations
-    nviter = mfile_data.data["nviter"].get_scan(-1)
+    nviter = int(mfile_data.data["nviter"].get_scan(-1)) or "N/A"
 
     # Objective name with minimising/maximising
-    if minmax_switch >= 0:
+    if isinstance(minmax_switch, str):
+        objective_text = ""
+    elif minmax_switch >= 0:
+        minmax_switch = int(minmax_switch)
         objective_text = f"• Minimising {objf_name}"
     else:
+        minmax_switch = int(minmax_switch)
         objective_text = f"• Maximising {objf_name}"
 
     axis.text(
@@ -10817,15 +11093,10 @@ def plot_cover_page(axis, mfile_data, scan, fig, colour_scheme):
     # Box 2: File/Branch Info
     # Wrap the whole "Branch Name: ..." line if too long
     max_line_len = 60
-    branch_line = f"• Branch Name: {branch_name}"
-    if isinstance(branch_line, str) and len(branch_line) > max_line_len:
-        # Insert a newline every max_line_len characters
-        branch_line = "\n".join([
-            branch_line[i : i + max_line_len]
-            for i in range(0, len(branch_line), max_line_len)
-        ])
+    branch_line = textwrap.fill(f"• Branch Name: {branch_name}", max_line_len)
+    fileprefix = textwrap.fill(f"File Prefix: {fileprefix}", max_line_len)
 
-    file_info = f"• Tag Number: {tagno}\n{branch_line}\n• File Prefix: {fileprefix}"
+    file_info = f"• Tag Number: {tagno}\n{branch_line}\n• {fileprefix}"
     axis.text(
         0.1,
         0.57,
@@ -10845,13 +11116,13 @@ def plot_cover_page(axis, mfile_data, scan, fig, colour_scheme):
     # Box 3: Run Settings
     settings_info = (
         f"• Optimisation Switch: {int(optmisation_switch)}\n"
-        f"• Figure of Merit Switch (minmax): {int(minmax_switch)}\n"
+        f"• Figure of Merit Switch (minmax): {minmax_switch}\n"
         f"• Fail Status (ifail): {int(ifail)}\n"
         f"• Number of Iteration Variables: {int(nvars)}\n"
         f"{objective_text}\n"
         f"• Constraint Residuals (sqrt sum sq): {sqsumsq}\n"
         f"• Convergence Parameter: {convergence_parameter}\n"
-        f"• Solver Iterations: {int(nviter)}"
+        f"• Solver Iterations: {nviter}"
     )
     axis.text(
         0.1,
@@ -10942,6 +11213,18 @@ def plot_plasma_pressure_profiles(axis, mfile_data, scan):
         color="green",
         label="Total",
     )
+
+    # Plot horizontal line for volume-average thermal pressure (converted to kPa)
+    p_vol_kpa = mfile_data.data["pres_plasma_thermal_vol_avg"].get_scan(scan) / 1000.0
+    axis.axhline(
+        p_vol_kpa,
+        color="black",
+        linestyle="--",
+        linewidth=1.2,
+        label="Volume avg",
+        zorder=5,
+    )
+
     axis.set_xlabel("$\\rho$ [r/a]")
     axis.set_ylabel("Thermal Pressure [kPa]")
     axis.minorticks_on()
@@ -10951,6 +11234,22 @@ def plot_plasma_pressure_profiles(axis, mfile_data, scan):
     axis.set_xlim([0, 1.025])
     axis.set_ylim(bottom=0)
     axis.legend()
+
+    textstr_pressure = "\n".join((
+        rf"$p_0$: {mfile_data.data['pres_plasma_thermal_on_axis'].get_scan(scan) / 1000:,.3f} kPa",
+        rf"$\langle p_{{\text{{total}}}} \rangle_\text{{V}}$: {mfile_data.data['pres_plasma_thermal_vol_avg'].get_scan(scan) / 1000:,.3f} kPa",
+    ))
+
+    axis.text(
+        0.5,
+        1.2,
+        textstr_pressure,
+        transform=axis.transAxes,
+        fontsize=9,
+        verticalalignment="top",
+        horizontalalignment="center",
+        bbox={"boxstyle": "round", "facecolor": "wheat", "alpha": 0.5},
+    )
 
 
 def plot_plasma_pressure_gradient_profiles(axis, mfile_data, scan):
@@ -11711,6 +12010,323 @@ def plot_beta_profiles(axis, mfile_data, scan):
     axis.set_ylim(bottom=0.0)
 
 
+def plot_plasma_outboard_toroidal_ripple_map(
+    fig, mfile_data: mf.MFile, scan: int
+) -> None:
+    r_tf_outboard_mid = mfile_data.data["r_tf_outboard_mid"].get_scan(scan)
+    n_tf_coils = mfile_data.data["n_tf_coils"].get_scan(scan)
+    rmajor = mfile_data.data["rmajor"].get_scan(scan)
+    rminor = mfile_data.data["rminor"].get_scan(scan)
+    r_tf_wp_inboard_inner = mfile_data.data["r_tf_wp_inboard_inner"].get_scan(scan)
+    r_tf_wp_inboard_centre = mfile_data.data["r_tf_wp_inboard_centre"].get_scan(scan)
+    r_tf_wp_inboard_outer = mfile_data.data["r_tf_wp_inboard_outer"].get_scan(scan)
+    dx_tf_wp_primary_toroidal = mfile_data.data["dx_tf_wp_primary_toroidal"].get_scan(
+        scan
+    )
+    i_tf_shape = mfile_data.data["i_tf_shape"].get_scan(scan)
+    i_tf_sup = mfile_data.data["i_tf_sup"].get_scan(scan)
+    dx_tf_wp_insulation = mfile_data.data["dx_tf_wp_insulation"].get_scan(scan)
+    dx_tf_wp_insertion_gap = mfile_data.data["dx_tf_wp_insertion_gap"].get_scan(scan)
+    ripple_b_tf_plasma_edge_max = mfile_data.data[
+        "ripple_b_tf_plasma_edge_max"
+    ].get_scan(scan)
+
+    build = Build()
+
+    r_nom = r_tf_outboard_mid
+    dx_nom = dx_tf_wp_primary_toroidal if dx_tf_wp_primary_toroidal is not None else 0.0
+
+    # Simple ±20% scan around nominal values for r and dx
+    r_min = r_nom * 0.9
+    r_max = r_nom * 1.1
+
+    if dx_nom > 0:
+        dx_min = dx_nom * 0.8
+        dx_max = dx_nom * 1.2
+    else:
+        # fallback sensible small range if nominal is zero
+        dx_min = 1e-3
+        dx_max = 1e-2
+
+    n_r = 50
+    n_dx = 50
+    r_vals = np.linspace(r_min, r_max, n_r)
+    dx_vals = np.linspace(dx_min, dx_max, n_dx)
+
+    rg, dxg = np.meshgrid(r_vals, dx_vals)
+
+    # prepare metric array to hold ripple metric for each (r, dx) pair
+    metric = np.full(rg.shape, np.nan, dtype=float)
+
+    for ii in range(rg.shape[0]):
+        for jj in range(rg.shape[1]):
+            r_test = float(rg[ii, jj])
+            dx_test = float(dxg[ii, jj])
+
+            try:
+                rip, _, _ = build.plasma_outboard_edge_toroidal_ripple(
+                    ripple_b_tf_plasma_edge_max=0.05,
+                    r_tf_outboard_mid=r_test,
+                    n_tf_coils=int(n_tf_coils),
+                    rmajor=rmajor,
+                    rminor=rminor,
+                    r_tf_wp_inboard_inner=r_tf_wp_inboard_inner,
+                    r_tf_wp_inboard_centre=r_tf_wp_inboard_centre,
+                    r_tf_wp_inboard_outer=r_tf_wp_inboard_outer,
+                    dx_tf_wp_primary_toroidal=dx_test,
+                    i_tf_shape=i_tf_shape,
+                    i_tf_sup=i_tf_sup,
+                    dx_tf_wp_insulation=dx_tf_wp_insulation,
+                    dx_tf_wp_insertion_gap=dx_tf_wp_insertion_gap,
+                )
+            except (ValueError, ZeroDivisionError, OverflowError, TypeError):
+                # Only catch expected numeric/validation errors from the ripple calculation;
+                # let other exceptions propagate so they can be diagnosed.
+                rip = np.nan
+            metric[ii, jj] = rip
+
+    # Create two subplots that share the same x axis
+    ax1 = fig.add_subplot(2, 1, 1)
+    ax2 = fig.add_subplot(2, 1, 2, sharex=ax1)
+
+    # Make contour plot of the ripple metric (r vs dx) on ax1
+    if np.all(np.isnan(metric)):
+        ax1.text(0.5, 0.5, "No valid ripple data (r vs dx)", ha="center", va="center")
+    else:
+        vmin = np.nanmin(metric)
+        vmax = np.nanmax(metric)
+
+        # Guard against degenerate range
+        if np.isclose(vmin, vmax, atol=1e-12) or np.isnan(vmin) or np.isnan(vmax):
+            vmin = vmin - 0.25
+            vmax = vmax + 0.25
+
+        # Smooth filled contour levels
+        levels = np.linspace(vmin, vmax, 50)
+        cf = ax1.contourf(rg, dxg, metric, levels=levels, cmap="plasma", extend="both")
+
+        # Contour lines only at 0.5 increments
+        step = 0.5
+        start = np.floor(vmin / step) * step
+        end = np.ceil(vmax / step) * step
+        contour_levels = np.arange(start, end + 1e-12, step)
+
+        # Fallback if contour_levels is empty for some reason
+        if contour_levels.size < 2:
+            contour_levels = np.array([vmin, vmax])
+
+        contours = ax1.contour(
+            rg,
+            dxg,
+            metric,
+            levels=contour_levels,
+            colors="k",
+            linewidths=0.5,
+            alpha=0.7,
+        )
+        ax1.clabel(contours, inline=True, fontsize=8, fmt="%.2f%%", colors="white")
+        # Overlay contour line at the specified target ripple value
+
+        target = float(ripple_b_tf_plasma_edge_max)
+
+        if target is not None and not np.isnan(target):
+            # Check if target lies within computed metric range
+            if (target >= vmin) and (target <= vmax):
+                c_target = ax1.contour(
+                    rg,
+                    dxg,
+                    metric,
+                    levels=[target],
+                    colors="white",
+                    linewidths=2.0,
+                    linestyles="--",
+                    zorder=20,
+                )
+                ax1.clabel(
+                    c_target,
+                    inline=True,
+                    fmt={target: f"Input Max {target:.2f}%"},
+                    fontsize=8,
+                    colors="white",
+                )
+            else:
+                # annotate that target is outside plotted range
+                ax1.text(
+                    0.02,
+                    0.98,
+                    f"Target ripple {target:.2f}% outside plot range [{vmin:.2f},{vmax:.2f}]",
+                    transform=ax1.transAxes,
+                    color="white",
+                    fontsize=8,
+                    va="top",
+                    bbox={"facecolor": "black", "alpha": 0.6, "pad": 2},
+                )
+
+        # Colourbar with 0.5 increments (use the same contour_levels as for the contour lines)
+        ticks = contour_levels
+        # Fallback to sensible ticks if contour_levels is not appropriate
+        if ticks.size == 0 or np.isnan(ticks).all():
+            ticks = np.linspace(vmin, vmax, 5)
+        cb = ax1.figure.colorbar(
+            cf, ax=ax1, label="Plasma Outboard Toroidal Ripple", ticks=ticks
+        )
+        cb.ax.set_yticklabels([f"{t:.2f}%" for t in ticks])
+
+        # mark nominal point
+        ax1.scatter(
+            [r_nom],
+            [dx_nom],
+            color="white",
+            edgecolor="black",
+            s=200,
+            linewidths=1.5,
+            marker="o",
+            zorder=10,
+            label="Design Point",
+        )
+        ax1.set_xlabel("Outboard TF leg centre [m]")
+        ax1.set_ylabel("WP Toroidal Width [m]")
+        ax1.legend(loc="upper right")
+
+    # ---------------------------------------------------------------------
+    # Second plot: scan number of TF coils vs r_tf_outboard_mid (keep dx at nominal)
+    # ---------------------------------------------------------------------
+    # Determine a sensible integer range of TF coils to scan around nominal
+    n_nom = int(n_tf_coils)
+    span = max(2, int(min(12, n_nom // 2)))  # choose a span based on nominal
+    n_min = max(10, n_nom - span)
+    n_max = n_nom + span
+    n_vals = np.arange(n_min, n_max + 1, dtype=int)
+
+    n_r2 = 60
+    r_vals2 = np.linspace(r_min, r_max, n_r2)
+    rg2, ng2 = np.meshgrid(r_vals2, n_vals)
+
+    metric2 = np.full(rg2.shape, np.nan, dtype=float)
+
+    for ii in range(rg2.shape[0]):
+        for jj in range(rg2.shape[1]):
+            r_test = float(rg2[ii, jj])
+            n_test = int(ng2[ii, jj])
+            try:
+                rip, _, _ = build.plasma_outboard_edge_toroidal_ripple(
+                    ripple_b_tf_plasma_edge_max=0.05,
+                    r_tf_outboard_mid=r_test,
+                    n_tf_coils=n_test,
+                    rmajor=rmajor,
+                    rminor=rminor,
+                    r_tf_wp_inboard_inner=r_tf_wp_inboard_inner,
+                    r_tf_wp_inboard_centre=r_tf_wp_inboard_centre,
+                    r_tf_wp_inboard_outer=r_tf_wp_inboard_outer,
+                    dx_tf_wp_primary_toroidal=dx_nom,
+                    i_tf_shape=i_tf_shape,
+                    i_tf_sup=i_tf_sup,
+                    dx_tf_wp_insulation=dx_tf_wp_insulation,
+                    dx_tf_wp_insertion_gap=dx_tf_wp_insertion_gap,
+                )
+            except (ValueError, ZeroDivisionError, OverflowError, TypeError):
+                # Only catch expected numeric/validation errors from the ripple calculation;
+                # let other exceptions propagate so they can be diagnosed.
+                rip = np.nan
+            metric2[ii, jj] = rip
+
+    # Plot the second metric on the bottom axes (ax2) so it shares x-axis with ax1
+    if np.all(np.isnan(metric2)):
+        ax2.text(
+            0.5, 0.5, "No valid ripple data (r vs n_tf_coils)", ha="center", va="center"
+        )
+    else:
+        vmin2 = np.nanmin(metric2)
+        vmax2 = np.nanmax(metric2)
+
+        # filled contour levels (smooth shading)
+        levels2 = np.linspace(vmin2, vmax2, 40)
+        cf2 = ax2.contourf(
+            rg2, ng2, metric2, levels=levels2, cmap="viridis", extend="both"
+        )
+
+        # contour lines only at 0.5 steps
+        step = 0.5
+        start = np.floor(vmin2 / step) * step
+        end = np.ceil(vmax2 / step) * step
+        contour_levels = np.arange(start, end + 1e-12, step)
+
+        # fallback if arange returned empty (very small range)
+        if contour_levels.size == 0:
+            contour_levels = np.array([vmin2, vmax2])
+
+        contours2 = ax2.contour(
+            rg2,
+            ng2,
+            metric2,
+            levels=contour_levels,
+            colors="k",
+            linewidths=0.5,
+            alpha=0.7,
+        )
+        ax2.clabel(contours2, inline=True, fontsize=8, fmt="%.2f%%", colors="white")
+
+        target2 = float(ripple_b_tf_plasma_edge_max)
+
+        if target2 is not None and not np.isnan(target2):
+            if (target2 >= vmin2) and (target2 <= vmax2):
+                c_target2 = ax2.contour(
+                    rg2,
+                    ng2,
+                    metric2,
+                    levels=[target2],
+                    colors="white",
+                    linewidths=2.0,
+                    linestyles="--",
+                    zorder=20,
+                )
+            ax2.clabel(
+                c_target2,
+                inline=True,
+                fmt={target2: f"Input Max {target2:.2f}%"},
+                fontsize=8,
+                colors="white",
+            )
+        else:
+            ax2.text(
+                0.02,
+                0.98,
+                f"Target ripple {target2:.2f}% outside plot range [{vmin2:.2f},{vmax2:.2f}]",
+                transform=ax2.transAxes,
+                color="white",
+                fontsize=8,
+                va="top",
+                bbox={"facecolor": "black", "alpha": 0.6, "pad": 2},
+            )
+        # colorbar with 0.5 increments
+        # ensure contour_levels exists and is in 0.5 steps (constructed above)
+        ticks = contour_levels
+        cb2 = ax2.figure.colorbar(
+            cf2, ax=ax2, label="Plasma Outboard Toroidal Ripple", ticks=ticks
+        )
+        cb2.ax.set_yticklabels([f"{t:.2f}%" for t in ticks])
+
+        # nominal markers
+        ax2.scatter(
+            [r_nom],
+            [n_nom],
+            color="white",
+            edgecolor="black",
+            s=300,
+            linewidths=1.5,
+            marker="o",
+            zorder=10,
+            label="Design Point",
+        )
+        ax2.set_xlabel("Outboard TF leg centre [m]")
+        ax2.set_ylabel("Number of TF coils")
+        ax2.set_yticks(n_vals)
+        ax2.legend(loc="upper right")
+
+    # Improve layout
+    fig.tight_layout()
+
+
 def main_plot(
     fig0,
     fig1,
@@ -11736,6 +12352,8 @@ def main_plot(
     fig21,
     fig22,
     fig23,
+    fig24,
+    fig25,
     m_file_data,
     scan,
     imp="../data/lz_non_corona_14_elements/",
@@ -11819,7 +12437,7 @@ def main_plot(
 
     # Plot current density profile
     ax12 = fig4.add_subplot(4, 3, 10)
-    ax12.set_position([0.075, 0.125, 0.25, 0.15])
+    ax12.set_position([0.075, 0.105, 0.25, 0.15])
     plot_jprofile(ax12)
 
     # Plot q profile
@@ -11939,33 +12557,81 @@ def main_plot(
         fig15.add_subplot(111, aspect="equal"), m_file_data, scan, colour_scheme
     )
 
-    axes = fig16.subplots(nrows=3, ncols=1, sharex=True).flatten()
+    plot_plasma_outboard_toroidal_ripple_map(fig16, m_file_data, scan)
+
+    axes = fig17.subplots(nrows=3, ncols=1, sharex=True).flatten()
     plot_tf_stress(axes)
 
-    plot_bootstrap_comparison(fig17.add_subplot(221), m_file_data, scan)
-    plot_h_threshold_comparison(fig17.add_subplot(224), m_file_data, scan)
-    plot_density_limit_comparison(fig18.add_subplot(221), m_file_data, scan)
-    plot_confinement_time_comparison(fig18.add_subplot(224), m_file_data, scan)
-    plot_current_profiles_over_time(fig19.add_subplot(111), m_file_data, scan)
+    plot_bootstrap_comparison(fig18.add_subplot(221), m_file_data, scan)
+    plot_h_threshold_comparison(fig18.add_subplot(224), m_file_data, scan)
+    plot_density_limit_comparison(fig19.add_subplot(221), m_file_data, scan)
+    plot_confinement_time_comparison(fig19.add_subplot(224), m_file_data, scan)
+    plot_current_profiles_over_time(fig20.add_subplot(111), m_file_data, scan)
 
     plot_cs_coil_structure(
-        fig20.add_subplot(121, aspect="equal"), fig20, m_file_data, scan
+        fig21.add_subplot(121, aspect="equal"), fig21, m_file_data, scan
     )
     plot_cs_turn_structure(
-        fig20.add_subplot(224, aspect="equal"), fig20, m_file_data, scan
+        fig21.add_subplot(224, aspect="equal"), fig21, m_file_data, scan
     )
 
     plot_first_wall_top_down_cross_section(
-        fig21.add_subplot(221, aspect="equal"), m_file_data, scan
+        fig22.add_subplot(221, aspect="equal"), m_file_data, scan
     )
-    plot_first_wall_poloidal_cross_section(fig21.add_subplot(122), m_file_data, scan)
-    plot_fw_90_deg_pipe_bend(fig21.add_subplot(337), m_file_data, scan)
+    plot_first_wall_poloidal_cross_section(fig22.add_subplot(122), m_file_data, scan)
+    plot_fw_90_deg_pipe_bend(fig22.add_subplot(337), m_file_data, scan)
 
-    plot_blkt_pipe_bends(fig22, m_file_data, scan)
+    plot_blkt_pipe_bends(fig23, m_file_data, scan)
+    ax_blanket = fig23.add_subplot(122, aspect="equal")
+    plot_blanket(ax_blanket, m_file_data, scan, colour_scheme)
+    plot_firstwall(ax_blanket, m_file_data, scan, colour_scheme)
+    ax_blanket.set_xlabel("Radial position [m]")
+    ax_blanket.set_ylabel("Vertical position [m]")
+    ax_blanket.set_title("Blanket and First Wall Poloidal Cross-Section")
+    ax_blanket.minorticks_on()
+    ax_blanket.grid(which="minor", linestyle=":", linewidth=0.5, alpha=0.5)
+    # Plot major radius line (vertical dashed line at rmajor)
+    ax_blanket.axvline(
+        rmajor,
+        color="black",
+        linestyle="--",
+        linewidth=1.5,
+        label="Major Radius $R_0$",
+    )
+    # Plot a horizontal line at dz_blkt_half (blanket half height)
+    dz_blkt_half = m_file_data.data["dz_blkt_half"].get_scan(scan)
+    ax_blanket.axhline(
+        dz_blkt_half,
+        color="purple",
+        linestyle="--",
+        linewidth=1.5,
+        label="Blanket Half Height",
+    )
+    ax_blanket.axhline(
+        -dz_blkt_half,
+        color="purple",
+        linestyle="--",
+        linewidth=1.5,
+        label="Blanket Half Height",
+    )
+
+    # Plot midplane line (horizontal dashed line at Z=0)
+    ax_blanket.axhline(
+        0.0,
+        color="black",
+        linestyle="--",
+        linewidth=1.5,
+        label="Midplane",
+    )
 
     plot_main_power_flow(
-        fig23.add_subplot(111, aspect="equal"), m_file_data, scan, fig23
+        fig24.add_subplot(111, aspect="equal"), m_file_data, scan, fig24
     )
+
+    ax24 = fig25.add_subplot(111)
+    # set_position([left, bottom, width, height]) -> height ~ 0.66 => ~2/3 of page height
+    ax24.set_position([0.08, 0.35, 0.84, 0.57])
+    plot_system_power_profiles_over_time(ax24, m_file_data, scan, fig25)
 
 
 def main(args=None):
@@ -12282,6 +12948,8 @@ def main(args=None):
     page21 = plt.figure(figsize=(12, 9), dpi=80)
     page22 = plt.figure(figsize=(12, 9), dpi=80)
     page23 = plt.figure(figsize=(12, 9), dpi=80)
+    page24 = plt.figure(figsize=(12, 9), dpi=80)
+    page25 = plt.figure(figsize=(12, 9), dpi=80)
 
     # run main_plot
     main_plot(
@@ -12309,6 +12977,8 @@ def main(args=None):
         page21,
         page22,
         page23,
+        page24,
+        page25,
         m_file,
         scan=scan,
         demo_ranges=demo_ranges,
@@ -12341,6 +13011,8 @@ def main(args=None):
         pdf.savefig(page21)
         pdf.savefig(page22)
         pdf.savefig(page23)
+        pdf.savefig(page24)
+        pdf.savefig(page25)
 
     # show fig if option used
     if args.show:
@@ -12370,6 +13042,8 @@ def main(args=None):
     plt.close(page21)
     plt.close(page22)
     plt.close(page23)
+    plt.close(page24)
+    plt.close(page25)
 
 
 if __name__ == "__main__":
